@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oscar Wilson – Navimow Dealer Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2d4f;
+    --green: #4a8c2a;
+    --green-light: #5fa832;
+    --gold: #c8a84b;
+    --bg: #f4f6f8;
+    --white: #ffffff;
+    --border: #d0d8e4;
+    --text: #222c3c;
+    --muted: #6b7a90;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--green) 0%, var(--green-light) 50%, var(--navy) 100%);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .logo-box {
+    background: white;
+    border-radius: 6px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+  }
+  .logo-box img { height: 48px; display: block; }
+  .header-text { color: white; }
+  .header-text h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+  .header-text p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 4px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  /* Navimow badge */
+  .navimow-bar {
+    background: var(--green);
+    text-align: center;
+    padding: 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: white;
+    text-transform: uppercase;
+  }
+
+  /* Form wrapper */
+  .form-wrap {
+    max-width: 860px;
+    margin: 36px auto 60px;
+    padding: 0 20px;
+  }
+
+  .notice {
+    background: #e8f0fe;
+    border-left: 4px solid var(--navy);
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--navy);
+    margin-bottom: 28px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* Section cards */
+  .section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: var(--navy);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header .icon {
+    width: 28px; height: 28px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    color: white;
+    font-weight: 700;
+    font-family: 'Barlow Condensed', sans-serif;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: white;
+  }
+  .section-body { padding: 24px; }
+
+  /* Grid layouts */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
+  .span-2 { grid-column: span 2; }
+  .span-full { grid-column: 1 / -1; }
+
+  /* Fields */
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+  }
+  .field label .req { color: var(--green); margin-left: 2px; }
+  .field input, .field select, .field textarea {
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: 'Barlow', sans-serif;
+    color: var(--text);
+    background: white;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(26,45,79,0.08);
+  }
+  .field textarea { resize: vertical; min-height: 70px; }
+
+  /* Checkbox group */
+  .check-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .check-row:has(input:checked) {
+    border-color: var(--green);
+    background: #f0f8eb;
+  }
+  .check-row input[type="checkbox"] {
+    width: 16px; height: 16px;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+  .check-row span { font-size: 14px; font-weight: 500; }
+
+  /* Yes/No toggle */
+  .yn-group { display: flex; gap: 8px; }
+  .yn-btn {
+    flex: 1;
+    padding: 9px;
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    background: white;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--muted);
+  }
+  .yn-btn.yes:hover, .yn-btn.yes.active { border-color: var(--green); background: #f0f8eb; color: var(--green); }
+  .yn-btn.no:hover, .yn-btn.no.active { border-color: #c0392b; background: #fef0ef; color: #c0392b; }
+
+  /* Upload zone */
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    padding: 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fafbfc;
+    position: relative;
+  }
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--green);
+    background: #f0f8eb;
+  }
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0;
+    opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .upload-icon { font-size: 36px; margin-bottom: 10px; }
+  .upload-zone h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .upload-zone p { font-size: 12px; color: var(--muted); }
+  .file-list { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .file-item {
+    display: flex; align-items: center; gap: 8px;
+    background: white; border: 1px solid var(--border);
+    border-radius: 5px; padding: 8px 12px;
+    font-size: 13px;
+  }
+  .file-item .remove {
+    margin-left: auto; background: none; border: none;
+    color: #c0392b; cursor: pointer; font-size: 16px; padding: 0;
+  }
+
+  /* Divider */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  /* Shop rate row */
+  .rate-input-wrap { position: relative; }
+  .rate-input-wrap span {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-weight: 600;
+  }
+  .rate-input-wrap input { padding-left: 24px; }
+
+  /* Submit */
+  .submit-area { margin-top: 28px; text-align: right; }
+  .btn-submit {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-submit:hover { background: var(--green-light); transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+  .footer-note a { color: var(--navy); }
+
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .span-2 { grid-column: span 1; }
+    .header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-box">
+      <img src="/mnt/user-data/uploads/1777503107711_image.png" alt="Oscar Wilson Engines and Parts" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span style="display:none;font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:#1a2d4f;">OSCAR WILSON<br><span style="color:#4a8c2a;font-size:12px;letter-spacing:2px;">ENGINES AND PARTS</span></span>
+    </div>
+    <div class="header-text">
+      <h1>Navimow Dealer Registration</h1>
+      <p>Oscar Wilson Engines & Parts — Authorized Distributor</p>
+    </div>
+  </div>
+</div>
+<div class="navimow-bar">Navimow</div>
+
+<div class="form-wrap">
+  <div class="notice">
+    ✱ If you have multiple locations, please complete a separate form for each location handling the line.
+  </div>
+
+  <form id="owForm" onsubmit="handleSubmit(event)">
+
+    <!-- Section 1: Account Info -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">1</div>
+        <h2>Account Information</h2>
+      </div>
+      <div class="section-body">
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="field">
+            <label>Oscar Wilson Account # <span style="color:var(--muted);font-weight:400;text-transform:none;font-size:10px;">(optional)</span></label>
+            <input type="text" name="account_number" placeholder="e.g. 11502">
+          </div>
+          <div class="field">
+            <label>Type of Dealership <span class="req">✱</span></label>
+            <select name="dealership_type">
+              <option value="">Select type...</option>
+              <option value="Sales & Service">Sales &amp; Service</option>
+              <option value="Sales Only">Sales Only</option>
+              <option value="Service Only">Service Only</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="field span-2">
+            <label>Company Name <span class="req">✱</span></label>
+            <input type="text" name="company_name" placeholder="Legal business name">
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="field span-2">
+            <label>Address <span class="req">✱</span></label>
+            <input type="text" name="address" placeholder="Street address">
+          </div>
+        </div>
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="field span-2">
+            <label>City <span class="req">✱</span></label>
+            <input type="text" name="city">
+          </div>
+          <div class="field">
+            <label>State <span class="req">✱</span></label>
+            <input type="text" name="state" maxlength="2" placeholder="e.g. IN">
+          </div>
+          <div class="field">
+            <label>Zip <span class="req">✱</span></label>
+            <input type="text" name="zip" placeholder="12345">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>County</label>
+            <input type="text" name="county">
+          </div>
+          <div class="field">
+            <label>Phone <span class="req">✱</span></label>
+            <input type="tel" name="phone" placeholder="(000) 000-0000">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Contact Info -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">2</div>
+        <h2>Contact Information</h2>
+      </div>
+      <div class="section-body">
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="field">
+            <label>Email Address <span class="req">✱</span></label>
+            <input type="email" name="email" placeholder="contact@company.com">
+          </div>
+          <div class="field">
+            <label>Web Address <span style="color:var(--muted);font-weight:400;text-transform:none;font-size:10px;">(optional)</span></label>
+            <input type="text" name="website" placeholder="https://www.company.com">
+          </div>
+        </div>
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="field">
+            <label>Sales Contact <span class="req">✱</span></label>
+            <input type="text" name="sales_contact" placeholder="Full name">
+          </div>
+          <div class="field">
+            <label>Service Contact</label>
+            <input type="text" name="service_contact" placeholder="Full name">
+          </div>
+          <div class="field">
+            <label>Parts Contact</label>
+            <input type="text" name="parts_contact" placeholder="Full name">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Shop Rate (per hour)</label>
+            <div class="rate-input-wrap">
+              <span>$</span>
+              <input type="number" name="shop_rate" placeholder="0.00" step="0.01" min="0">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Product Receiving -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">3</div>
+        <h2>Product Receiving Capabilities</h2>
+      </div>
+      <div class="section-body">
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="field">
+            <label>Do you have a dock high door? <span class="req">✱</span></label>
+            <div class="yn-group">
+              <button type="button" class="yn-btn yes" onclick="toggleYN(this,'dock_door','Yes')">✓ Yes</button>
+              <button type="button" class="yn-btn no" onclick="toggleYN(this,'dock_door','No')">✗ No</button>
+            </div>
+            <input type="hidden" name="dock_door" required>
+          </div>
+          <div class="field">
+            <label>Do you have a forklift or similar equipment? <span class="req">✱</span></label>
+            <div class="yn-group">
+              <button type="button" class="yn-btn yes" onclick="toggleYN(this,'forklift','Yes')">✓ Yes</button>
+              <button type="button" class="yn-btn no" onclick="toggleYN(this,'forklift','No')">✗ No</button>
+            </div>
+            <input type="hidden" name="forklift" required>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="field">
+            <label>If no forklift, ship with Lift Gate? <span class="req">✱</span></label>
+            <div class="yn-group">
+              <button type="button" class="yn-btn yes" onclick="toggleYN(this,'lift_gate','Yes')">✓ Yes</button>
+              <button type="button" class="yn-btn no" onclick="toggleYN(this,'lift_gate','No')">✗ No</button>
+            </div>
+            <input type="hidden" name="lift_gate" required>
+          </div>
+          <div class="field">
+            <label>Delivery appointment required? <span class="req">✱</span></label>
+            <div class="yn-group">
+              <button type="button" class="yn-btn yes" onclick="toggleYN(this,'delivery_appt','Yes')">✓ Yes</button>
+              <button type="button" class="yn-btn no" onclick="toggleYN(this,'delivery_appt','No')">✗ No</button>
+            </div>
+            <input type="hidden" name="delivery_appt" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Hours of Operation to Receive Incoming Shipments <span class="req">✱</span></label>
+          <input type="text" name="receiving_hours" placeholder="e.g. Mon–Fri 8am–5pm">
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Signature & Upload -->
+    <div class="section">
+      <div class="section-header">
+        <div class="icon">4</div>
+        <h2>Authorization & Signed Contract</h2>
+      </div>
+      <div class="section-body">
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="field">
+            <label>Authorized Signature (Print Name) <span class="req">✱</span></label>
+            <input type="text" name="authorized_name" placeholder="Full name">
+          </div>
+          <div class="field">
+            <label>Title / Role</label>
+            <input type="text" name="authorized_title" placeholder="e.g. Owner, Manager">
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:20px;">
+          <label>Date Signed <span class="req">✱</span></label>
+          <input type="date" name="date_signed" style="max-width:220px;">
+        </div>
+
+        <hr class="divider">
+
+        <div class="field">
+          <label>Upload Signed Contract / Agreement <span class="req">✱</span></label>
+          <div class="upload-zone" id="owUpload" ondragover="handleDrag(event,this)" ondragleave="handleDragLeave(this)" ondrop="handleDrop(event,'owFiles','owUpload')">
+            <input type="file" name="contract_files" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" onchange="showFiles(event,'owFiles')">
+            <div class="upload-icon">📎</div>
+            <h3>Drag & drop files here or click to browse</h3>
+            <p>Accepted: PDF, JPG, PNG, DOC, DOCX &nbsp;·&nbsp; Max 20MB per file</p>
+          </div>
+          <div class="file-list" id="owFiles"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <button type="submit" class="btn-submit">Submit Registration →</button>
+    </div>
+    <p class="footer-note">
+      Questions? Contact Michelle Kaufman at <a href="mailto:mkaufman@oscar-wilson.com">mkaufman@oscar-wilson.com</a> &nbsp;|&nbsp; Fax: 800-873-6720<br>
+      Oscar Wilson Engines & Parts · 826 Lone Star Drive, O'Fallon MO 63366
+    </p>
+  </form>
+
+  <!-- Stored Submissions List -->
+  <div class="section" style="margin-top:40px;">
+    <div class="section-header">
+      <div class="icon" style="background:var(--gold);color:var(--navy);">✦</div>
+      <h2>Saved Dealer Submissions</h2>
+      <button onclick="downloadCSV()" style="margin-left:auto;background:var(--green);color:white;border:none;padding:7px 18px;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;cursor:pointer;text-transform:uppercase;">⬇ Download CSV</button>
+      <button onclick="clearAll()" style="margin-left:8px;background:transparent;color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.2);padding:7px 14px;border-radius:4px;font-family:'Barlow',sans-serif;font-size:12px;cursor:pointer;">Clear All</button>
+    </div>
+    <div class="section-body" style="padding:0;">
+      <div id="submissionList" style="overflow-x:auto;">
+        <table id="subTable" style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead>
+            <tr style="background:#f4f6f8;border-bottom:2px solid var(--border);">
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">Company</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">Account #</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">City</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">State</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">Phone</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">Email</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">Type</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">Submitted</th>
+              <th style="padding:10px 14px;"></th>
+            </tr>
+          </thead>
+          <tbody id="subBody"></tbody>
+        </table>
+        <div id="emptyMsg" style="text-align:center;padding:32px;color:var(--muted);font-size:14px;">No submissions yet. Completed forms will appear here.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = 'ow_dealer_submissions';
+
+function getSubmissions() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }
+  catch { return []; }
+}
+function saveSubmissions(list) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(list));
+}
+
+function renderTable() {
+  const list = getSubmissions();
+  const tbody = document.getElementById('subBody');
+  const empty = document.getElementById('emptyMsg');
+  tbody.innerHTML = '';
+  if (list.length === 0) { empty.style.display='block'; return; }
+  empty.style.display = 'none';
+  list.forEach((s, i) => {
+    const tr = document.createElement('tr');
+    tr.style.borderBottom = '1px solid var(--border)';
+    tr.innerHTML = `
+      <td style="padding:10px 14px;font-weight:600;">${s.company_name||'—'}</td>
+      <td style="padding:10px 14px;">${s.account_number||'—'}</td>
+      <td style="padding:10px 14px;">${s.city||'—'}</td>
+      <td style="padding:10px 14px;">${s.state||'—'}</td>
+      <td style="padding:10px 14px;">${s.phone||'—'}</td>
+      <td style="padding:10px 14px;">${s.email||'—'}</td>
+      <td style="padding:10px 14px;">${s.dealership_type||'—'}</td>
+      <td style="padding:10px 14px;color:var(--muted);font-size:12px;">${s._submitted||'—'}</td>
+      <td style="padding:10px 14px;"><button onclick="deleteEntry(${i})" style="background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;">×</button></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function deleteEntry(i) {
+  const list = getSubmissions();
+  list.splice(i, 1);
+  saveSubmissions(list);
+  renderTable();
+}
+
+function clearAll() {
+  if (confirm('Clear all saved submissions?')) { localStorage.removeItem(STORE_KEY); renderTable(); }
+}
+
+function downloadCSV() {
+  const list = getSubmissions();
+  if (!list.length) { alert('No submissions to download.'); return; }
+  const headers = [
+    'Description','Id','RecordTypeId','Record Type Name','ParentId',
+    'NAME','Retailer_Brand__c','In_Cooperation__c','ADDRESS__C',
+    'ShippingCountryCode','ShippingState','ShippingCity','ShippingPostalCode','ShippingStreet',
+    'COUNTRY__C','PHONE','EMAIL__C','WEBSITE',
+    'GEOLOCATION__LATITUDE__S','GEOLOCATION__LONGITUDE__S',
+    'PRODUCT_SERIES__C','Product_Models__c','Display_In_Website__c',
+    'Corner_Mark__c','Provided_Services__c','Order_By__c','External_Id_Partner__c',
+    'OW_Account_Number','Dealership_Type','County',
+    'Sales_Contact','Service_Contact','Parts_Contact','Shop_Rate',
+    'Dock_Door','Forklift','Lift_Gate','Receiving_Hours','Delivery_Appt',
+    'Authorized_Name','Authorized_Title','Date_Signed','Submitted_At'
+  ];
+  const rows = list.map(s => [
+    'Distributor Dealer (Store)', '', '', 'Distributor Dealer (Store)', '',
+    s.company_name, '', 'TRUE', `${s.address||''}, ${s.city||''}, ${s.state||''} ${s.zip||''}`,
+    'United States', s.state, s.city, s.zip, s.address,
+    'US', s.phone, s.email, s.website,
+    '', '',
+    '', '', 'TRUE',
+    '', '', '', s.account_number,
+    s.account_number, s.dealership_type, s.county,
+    s.sales_contact, s.service_contact, s.parts_contact, s.shop_rate,
+    s.dock_door, s.forklift, s.lift_gate, s.receiving_hours, s.delivery_appt,
+    s.authorized_name, s.authorized_title, s.date_signed, s._submitted
+  ].map(v => `"${(v||'').replace(/"/g,'""')}"`));
+  const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = `oscar_wilson_dealers_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+
+function toggleYN(btn, fieldName, value) {
+  const group = btn.closest('.yn-group');
+  group.querySelectorAll('.yn-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  btn.closest('.field').querySelector(`input[name="${fieldName}"]`).value = value;
+}
+
+function showFiles(e, listId) {
+  const list = document.getElementById(listId);
+  Array.from(e.target.files).forEach(f => addFileItem(list, f));
+}
+function addFileItem(list, file) {
+  const item = document.createElement('div');
+  item.className = 'file-item';
+  item.innerHTML = `<span>📄</span><span>${file.name}</span><span style="color:var(--muted);font-size:12px;margin-left:4px;">(${(file.size/1024).toFixed(0)} KB)</span><button type="button" class="remove" onclick="this.parentElement.remove()">×</button>`;
+  list.appendChild(item);
+}
+function handleDrag(e, zone) { e.preventDefault(); zone.classList.add('dragover'); }
+function handleDragLeave(zone) { zone.classList.remove('dragover'); }
+function handleDrop(e, listId, zoneId) {
+  e.preventDefault();
+  document.getElementById(zoneId).classList.remove('dragover');
+  const list = document.getElementById(listId);
+  Array.from(e.dataTransfer.files).forEach(f => addFileItem(list, f));
+}
+
+const GS_URL = 'https://script.google.com/macros/s/AKfycbwFpMSA2YXNcno3HgmTZM3dHeO5GKldTiG9plVLOlsKVIqi7CcN91pohppMlVcAaMdu/exec';
+
+// Exact Salesforce column mapping from spreadsheet
+function buildSheetRow(data) {
+  return {
+    'Description':                      'Distributor Dealer (Store)',
+    'Id':                               '',
+    'RecordTypeId':                     '',
+    'Record Type Name':                 'Distributor Dealer (Store)',
+    'ParentId':                         '',
+    'NAME':                             data.company_name || '',
+    'Retailer_Brand__c':                '',
+    'In_Cooperation__c':                'TRUE',
+    'ADDRESS__C':                       `${data.address || ''}, ${data.city || ''}, ${data.state || ''} ${data.zip || ''}`,
+    'ShippingCountryCode':              'United States',
+    'ShippingState':                    data.state || '',
+    'ShippingCity':                     data.city || '',
+    'ShippingPostalCode':               data.zip || '',
+    'ShippingStreet':                   data.address || '',
+    'COUNTRY__C':                       'US',
+    'PHONE':                            data.phone || '',
+    'EMAIL__C':                         data.email || '',
+    'WEBSITE':                          data.website || '',
+    'GEOLOCATION__LATITUDE__S':         '',
+    'GEOLOCATION__LONGITUDE__S':        '',
+    'PRODUCT_SERIES__C':                '',
+    'Product_Models__c':                '',
+    'Display_In_Website__c':            'TRUE',
+    'Corner_Mark__c':                   '',
+    'Provided_Services__c':             '',
+    'Order_By__c':                      '',
+    'External_Id_Partner__c':           data.account_number || '',
+    // Extra fields (not in SF import but useful for reference)
+    'OW_Account_Number':                data.account_number || '',
+    'Dealership_Type':                  data.dealership_type || '',
+    'County':                           data.county || '',
+    'Sales_Contact':                    data.sales_contact || '',
+    'Service_Contact':                  data.service_contact || '',
+    'Parts_Contact':                    data.parts_contact || '',
+    'Shop_Rate':                        data.shop_rate || '',
+    'Dock_Door':                        data.dock_door || '',
+    'Forklift':                         data.forklift || '',
+    'Lift_Gate':                        data.lift_gate || '',
+    'Receiving_Hours':                  data.receiving_hours || '',
+    'Delivery_Appt':                    data.delivery_appt || '',
+    'Authorized_Name':                  data.authorized_name || '',
+    'Authorized_Title':                 data.authorized_title || '',
+    'Date_Signed':                      data.date_signed || '',
+    'Submitted_At':                     data._submitted || ''
+  };
+}
+
+async function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.querySelector('.btn-submit');
+  btn.textContent = 'Submitting…';
+  btn.disabled = true;
+
+  const fd = new FormData(document.getElementById('owForm'));
+  const data = {};
+  fd.forEach((v, k) => { if (k !== 'contract_files') data[k] = v; });
+  data._submitted = new Date().toLocaleString();
+
+  // 1. Save to local list
+  const list = getSubmissions();
+  list.unshift(data);
+  saveSubmissions(list);
+  renderTable();
+
+  // 2. Read uploaded file and base64 encode it
+  const fileInput = document.querySelector('input[name="contract_files"]');
+  const file = fileInput && fileInput.files[0];
+  let fileData = null, fileName = null, fileType = null;
+  if (file) {
+    btn.textContent = 'Uploading file…';
+    fileData = await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.readAsDataURL(file);
+    });
+    fileName = file.name;
+    fileType = file.type;
+  }
+
+  // 3. Send to Google Sheets + Drive
+  const sheetRow = buildSheetRow(data);
+  if (fileData) {
+    sheetRow.fileData = fileData;
+    sheetRow.fileName = fileName;
+    sheetRow.fileType = fileType;
+  }
+  btn.textContent = 'Saving to sheet…';
+  let sheetOk = false;
+  let fileLink = '';
+  try {
+    const res = await fetch(GS_URL, {
+      method: 'POST',
+      body: JSON.stringify(sheetRow)
+    });
+    const json = await res.json();
+    sheetOk = json.status === 'success';
+    fileLink = json.fileLink || '';
+  } catch(err) {
+    console.warn('Google Sheets submission failed:', err);
+  }
+
+  // 4. Compose mailto email
+  const to = 'mkaufman@oscar-wilson.com';
+  const subject = `Navimow Dealer Registration – ${data.company_name || 'New Dealer'}`;
+  const body = `NAVIMOW DEALER REGISTRATION — OSCAR WILSON ENGINES & PARTS
+Submitted: ${data._submitted}
+${sheetOk ? '✓ Saved to Google Sheet' : '⚠ Google Sheet save failed'}
+${fileLink ? `✓ Contract uploaded: ${fileLink}` : file ? '⚠ File upload failed' : '⚠ No contract file attached'}
+
+━━━ ACCOUNT INFORMATION ━━━
+Oscar Wilson Account #: ${data.account_number || 'N/A'}
+Company Name:           ${data.company_name || ''}
+Address:                ${data.address || ''}
+City:                   ${data.city || ''}
+State:                  ${data.state || ''}
+Zip:                    ${data.zip || ''}
+County:                 ${data.county || ''}
+Phone:                  ${data.phone || ''}
+Type of Dealership:     ${data.dealership_type || ''}
+
+━━━ CONTACT INFORMATION ━━━
+Email:                  ${data.email || ''}
+Website:                ${data.website || ''}
+Sales Contact:          ${data.sales_contact || ''}
+Service Contact:        ${data.service_contact || ''}
+Parts Contact:          ${data.parts_contact || ''}
+Shop Rate:              $${data.shop_rate || ''}/hr
+
+━━━ PRODUCT RECEIVING ━━━
+Dock High Door:         ${data.dock_door || ''}
+Forklift Equipment:     ${data.forklift || ''}
+Lift Gate Required:     ${data.lift_gate || ''}
+Receiving Hours:        ${data.receiving_hours || ''}
+Delivery Appointment:   ${data.delivery_appt || ''}
+
+━━━ AUTHORIZATION ━━━
+Authorized Name:        ${data.authorized_name || ''}
+Title:                  ${data.authorized_title || ''}
+Date Signed:            ${data.date_signed || ''}`;
+
+  window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  // 4. Reset form
+  document.getElementById('owForm').reset();
+  document.querySelectorAll('.yn-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('owFiles').innerHTML = '';
+
+  btn.textContent = sheetOk ? '✓ Saved to Sheet & Email Opened!' : '⚠ Email Opened (check sheet)';
+  btn.style.background = sheetOk ? '#1a2d4f' : '#c0392b';
+  setTimeout(() => { btn.textContent = 'Submit Registration →'; btn.style.background = ''; btn.disabled = false; }, 4000);
+}
+
+renderTable();
+</script>
+</body>
+</html>

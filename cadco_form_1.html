@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadco Distribution – Navimow Dealer Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #b8a050;
+    --gold-light: #d4b96a;
+    --navy: #1c2b4a;
+    --navy-light: #263558;
+    --cream: #f9f6ef;
+    --white: #ffffff;
+    --border: #d8cfa8;
+    --border-light: #e8e0c8;
+    --text: #1c1e22;
+    --muted: #7a7360;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: var(--navy);
+    position: relative;
+  }
+  .header-top {
+    background: var(--gold);
+    height: 5px;
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 40px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo-box {
+    background: var(--cream);
+    border-radius: 4px;
+    padding: 10px 14px;
+  }
+  .logo-box img { height: 48px; display: block; }
+  .divider-v {
+    width: 1px; height: 48px;
+    background: rgba(255,255,255,0.2);
+  }
+  .navimow-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 2px;
+  }
+  .header-title { text-align: right; color: white; }
+  .header-title h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .header-title p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Tabs: New / Delete / Change Info / Labor Rate */
+  .type-bar {
+    background: var(--navy-light);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .type-bar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 12px 40px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .type-bar span {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.5);
+    margin-right: 4px;
+  }
+  .type-btn {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.6);
+    border-radius: 4px;
+    padding: 5px 14px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    transition: all 0.15s;
+  }
+  .type-btn:hover { border-color: var(--gold-light); color: var(--gold-light); }
+  .type-btn.active { border-color: var(--gold); background: var(--gold); color: var(--navy); }
+
+  /* Form wrap */
+  .form-wrap {
+    max-width: 860px;
+    margin: 36px auto 60px;
+    padding: 0 20px;
+  }
+
+  /* Section */
+  .section {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .section-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    padding: 13px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-left: 4px solid var(--gold);
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.5px;
+  }
+  .section-body { padding: 24px; }
+
+  /* Grids */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
+  .span-2 { grid-column: span 2; }
+  .span-full { grid-column: 1 / -1; }
+
+  /* Fields */
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+  }
+  .field label .req { color: var(--gold); margin-left: 2px; }
+  .field input, .field select, .field textarea {
+    border: 1.5px solid var(--border-light);
+    border-radius: 4px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--text);
+    background: white;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184,160,80,0.1);
+  }
+  .field textarea { resize: vertical; min-height: 70px; }
+
+  /* Business type radio */
+  .biz-types {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .biz-btn {
+    padding: 7px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    background: white;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .biz-btn:hover, .biz-btn.active {
+    border-color: var(--gold);
+    background: #fdf8ee;
+    color: var(--navy);
+  }
+
+  /* Yes/No */
+  .yn-group { display: flex; gap: 8px; }
+  .yn-btn {
+    flex: 1;
+    padding: 9px;
+    border: 1.5px solid var(--border-light);
+    border-radius: 4px;
+    background: white;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--muted);
+  }
+  .yn-btn.yes:hover, .yn-btn.yes.active { border-color: #3a7d44; background: #f0f8f1; color: #3a7d44; }
+  .yn-btn.no:hover, .yn-btn.no.active { border-color: #a93226; background: #fef0ef; color: #a93226; }
+
+  /* Distributor info box */
+  .info-box {
+    background: #fdf8ee;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--navy);
+    margin-bottom: 22px;
+    line-height: 1.7;
+  }
+  .info-box strong { font-weight: 600; }
+
+  /* Upload */
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 6px;
+    padding: 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fdf9f2;
+    position: relative;
+  }
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--gold);
+    background: #fdf8ee;
+  }
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0;
+    opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .upload-icon { font-size: 36px; margin-bottom: 10px; }
+  .upload-zone h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .upload-zone p { font-size: 12px; color: var(--muted); }
+  .file-list { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .file-item {
+    display: flex; align-items: center; gap: 8px;
+    background: white; border: 1px solid var(--border-light);
+    border-radius: 4px; padding: 8px 12px;
+    font-size: 13px;
+  }
+  .file-item .remove {
+    margin-left: auto; background: none; border: none;
+    color: #a93226; cursor: pointer; font-size: 16px; padding: 0;
+  }
+
+  /* Rate */
+  .rate-input-wrap { position: relative; }
+  .rate-input-wrap span {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-weight: 600;
+  }
+  .rate-input-wrap input { padding-left: 24px; }
+
+  /* Agree statement */
+  .agree-box {
+    background: #f9f6ef;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  /* Divider */
+  .divider { border: none; border-top: 1px solid var(--border-light); margin: 20px 0; }
+
+  /* Submit */
+  .submit-area { margin-top: 28px; text-align: right; }
+  .btn-submit {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 14px 44px;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+  .footer-note a { color: var(--navy); }
+
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .span-2 { grid-column: span 1; }
+    .header-inner { flex-direction: column; }
+    .header-title { text-align: left; }
+    .type-bar-inner { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top"></div>
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-box">
+        <img src="/mnt/user-data/uploads/1777503128073_image.png" alt="Cadco Distribution" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:#1c2b4a;">CADCO<br><span style="color:#b8a050;font-size:12px;letter-spacing:2px;font-family:'Source Sans 3',sans-serif;">DISTRIBUTION</span></span>
+      </div>
+      <div class="divider-v"></div>
+      <div class="navimow-logo">Navimow</div>
+    </div>
+    <div class="header-title">
+      <h1>Distributor Dealer<br>Registration</h1>
+      <p>Cadco Distribution — Authorized Distributor</p>
+    </div>
+  </div>
+</div>
+
+<div class="type-bar">
+  <div class="type-bar-inner">
+    <span>Registration Type:</span>
+    <button type="button" class="type-btn active" onclick="setType(this,'new')">New</button>
+    <button type="button" class="type-btn" onclick="setType(this,'delete')">Delete</button>
+    <button type="button" class="type-btn" onclick="setType(this,'change')">Change Info</button>
+    <button type="button" class="type-btn" onclick="setType(this,'labor')">Labor Rate</button>
+    <input type="hidden" name="registration_type" id="regType" value="new">
+  </div>
+</div>
+
+<div class="form-wrap">
+  <form id="cadcoForm" onsubmit="handleSubmit(event)">
+
+    <!-- Section 1: Business Info -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Business Information</h2>
+      </div>
+      <div class="section-body">
+        <div class="field" style="margin-bottom:16px;">
+          <label>Business Type <span class="req">✱</span></label>
+          <div class="biz-types">
+            <button type="button" class="biz-btn" onclick="setBiz(this,'Sole Proprietor')">Sole Proprietor</button>
+            <button type="button" class="biz-btn" onclick="setBiz(this,'General Partnership')">General Partnership</button>
+            <button type="button" class="biz-btn" onclick="setBiz(this,'LLP')">LLP</button>
+            <button type="button" class="biz-btn" onclick="setBiz(this,'LLC')">LLC</button>
+            <button type="button" class="biz-btn" onclick="setBiz(this,'INC')">INC</button>
+          </div>
+          <input type="hidden" name="business_type" id="bizType">
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="field">
+            <label>Federal ID / Social Security Number <span class="req">✱</span></label>
+            <input type="text" name="federal_id" placeholder="XX-XXXXXXX">
+          </div>
+          <div class="field">
+            <label>Dealer Number (Office Use)</label>
+            <input type="text" name="dealer_number" placeholder="Assigned by Cadco">
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="field">
+            <label>Business Name <span class="req">✱</span></label>
+            <input type="text" name="business_name" placeholder="Legal business name">
+          </div>
+          <div class="field">
+            <label>DBA (Name on Building)</label>
+            <input type="text" name="dba_name" placeholder="If different from business name">
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:16px;">
+          <label>Mailing Address <span class="req">✱</span></label>
+          <input type="text" name="mailing_address" placeholder="Street address">
+        </div>
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="field span-2">
+            <label>City <span class="req">✱</span></label>
+            <input type="text" name="city">
+          </div>
+          <div class="field">
+            <label>State <span class="req">✱</span></label>
+            <input type="text" name="state" maxlength="2" placeholder="WV">
+          </div>
+          <div class="field">
+            <label>Zip Code <span class="req">✱</span></label>
+            <input type="text" name="zip" placeholder="00000">
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:16px;">
+          <label>Street Address (if different from mailing)</label>
+          <input type="text" name="street_address" placeholder="Street address">
+        </div>
+        <div class="grid-3" style="margin-bottom:0;">
+          <div class="field">
+            <label>City</label>
+            <input type="text" name="street_city">
+          </div>
+          <div class="field">
+            <label>State</label>
+            <input type="text" name="street_state" maxlength="2">
+          </div>
+          <div class="field">
+            <label>Zip Code</label>
+            <input type="text" name="street_zip">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Contact & Web -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Contact Information</h2>
+      </div>
+      <div class="section-body">
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="field">
+            <label>Phone <span class="req">✱</span></label>
+            <input type="tel" name="phone" placeholder="(000) 000-0000">
+          </div>
+          <div class="field">
+            <label>E-Mail <span class="req">✱</span></label>
+            <input type="email" name="email" placeholder="contact@company.com">
+          </div>
+        </div>
+        <div class="field">
+          <label>Web Address <span style="color:var(--muted);font-weight:400;text-transform:none;font-size:10px;">(optional)</span></label>
+          <input type="text" name="website" placeholder="https://www.company.com">
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Dealer Agreement -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Dealer Agreement & Shop Rate</h2>
+      </div>
+      <div class="section-body">
+        <div class="agree-box">
+          As an authorized dealer, I agree to thoroughly explain and show proper operation of any and all products at the time of delivery to the customer. I understand that I am prohibited from delivering any unit without fully assembling and performing the initial adjustment procedures to them. I understand that failure to adhere to these guidelines allows Stinger Equipment to revoke any privileges associated with being a dealer.
+        </div>
+
+        <div class="field" style="margin-bottom:16px;">
+          <label>Owner of Dealership (Print Name) <span class="req">✱</span></label>
+          <input type="text" name="owner_name" placeholder="Full name">
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="field">
+            <label>Standard Billable Shop Labor Rate ($/hr) <span class="req">✱</span></label>
+            <div class="rate-input-wrap">
+              <span>$</span>
+              <input type="number" name="shop_rate" placeholder="0.00" step="0.01" min="0">
+            </div>
+          </div>
+          <div class="field">
+            <label>Date <span class="req">✱</span></label>
+            <input type="date" name="date_signed">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Distributor / Rep Name</label>
+            <input type="text" name="distributor_rep" placeholder="Cadco rep name">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Upload -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Upload Signed Contract</h2>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Signed Dealer Agreement <span class="req">✱</span></label>
+          <div class="upload-zone" id="cadcoUpload" ondragover="handleDrag(event,this)" ondragleave="handleDragLeave(this)" ondrop="handleDrop(event,'cadcoFiles','cadcoUpload')">
+            <input type="file" name="contract_files" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" onchange="showFiles(event,'cadcoFiles')">
+            <div class="upload-icon">📋</div>
+            <h3>Drag & drop your signed contract or click to browse</h3>
+            <p>Accepted: PDF, JPG, PNG, DOC, DOCX &nbsp;·&nbsp; Max 20MB per file</p>
+          </div>
+          <div class="file-list" id="cadcoFiles"></div>
+        </div>
+
+        <div class="info-box" style="margin-top:20px;margin-bottom:0;">
+          <strong>Send completed form to:</strong><br>
+          📧 <a href="mailto:sales@cadcodist.com">sales@cadcodist.com</a><br>
+          Cadco Distribution — Authorized Segway / Navimow Distributor
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <button type="submit" class="btn-submit">Submit Registration</button>
+    </div>
+    <p class="footer-note">
+      Send completed form to <a href="mailto:sales@cadcodist.com">sales@cadcodist.com</a>
+    </p>
+  </form>
+
+  <!-- Stored Submissions List -->
+  <div class="section" style="margin-top:40px;">
+    <div class="section-header" style="border-left-color:var(--gold);">
+      <h2>Saved Dealer Submissions</h2>
+      <button onclick="downloadCSV()" style="margin-left:auto;background:var(--gold);color:var(--navy);border:none;padding:7px 18px;border-radius:4px;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;cursor:pointer;">⬇ Download CSV</button>
+      <button onclick="clearAll()" style="margin-left:8px;background:transparent;color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.2);padding:7px 14px;border-radius:4px;font-family:'Source Sans 3',sans-serif;font-size:12px;cursor:pointer;">Clear All</button>
+    </div>
+    <div class="section-body" style="padding:0;">
+      <div id="submissionList" style="overflow-x:auto;">
+        <table id="subTable" style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead>
+            <tr style="background:var(--cream);border-bottom:2px solid var(--border);">
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">Business Name</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">DBA</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">City</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">State</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">Phone</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">Email</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">Shop Rate</th>
+              <th style="padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap;">Submitted</th>
+              <th style="padding:10px 14px;"></th>
+            </tr>
+          </thead>
+          <tbody id="subBody"></tbody>
+        </table>
+        <div id="emptyMsg" style="text-align:center;padding:32px;color:var(--muted);font-size:14px;">No submissions yet. Completed forms will appear here.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = 'cadco_dealer_submissions';
+
+function getSubmissions() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }
+  catch { return []; }
+}
+function saveSubmissions(list) { localStorage.setItem(STORE_KEY, JSON.stringify(list)); }
+
+function renderTable() {
+  const list = getSubmissions();
+  const tbody = document.getElementById('subBody');
+  const empty = document.getElementById('emptyMsg');
+  tbody.innerHTML = '';
+  if (!list.length) { empty.style.display='block'; return; }
+  empty.style.display = 'none';
+  list.forEach((s, i) => {
+    const tr = document.createElement('tr');
+    tr.style.borderBottom = '1px solid var(--border-light)';
+    tr.innerHTML = `
+      <td style="padding:10px 14px;font-weight:600;">${s.business_name||'—'}</td>
+      <td style="padding:10px 14px;">${s.dba_name||'—'}</td>
+      <td style="padding:10px 14px;">${s.city||'—'}</td>
+      <td style="padding:10px 14px;">${s.state||'—'}</td>
+      <td style="padding:10px 14px;">${s.phone||'—'}</td>
+      <td style="padding:10px 14px;">${s.email||'—'}</td>
+      <td style="padding:10px 14px;">$${s.shop_rate||'—'}/hr</td>
+      <td style="padding:10px 14px;color:var(--muted);font-size:12px;">${s._submitted||'—'}</td>
+      <td style="padding:10px 14px;"><button onclick="deleteEntry(${i})" style="background:none;border:none;color:#a93226;cursor:pointer;font-size:16px;">×</button></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function deleteEntry(i) {
+  const list = getSubmissions(); list.splice(i,1); saveSubmissions(list); renderTable();
+}
+function clearAll() {
+  if (confirm('Clear all saved Cadco submissions?')) { localStorage.removeItem(STORE_KEY); renderTable(); }
+}
+
+function downloadCSV() {
+  const list = getSubmissions();
+  if (!list.length) { alert('No submissions to download.'); return; }
+  const headers = [
+    'Description','Id','RecordTypeId','Record Type Name','ParentId',
+    'NAME','Retailer_Brand__c','In_Cooperation__c','ADDRESS__C',
+    'ShippingCountryCode','ShippingState','ShippingCity','ShippingPostalCode','ShippingStreet',
+    'COUNTRY__C','PHONE','EMAIL__C','WEBSITE',
+    'GEOLOCATION__LATITUDE__S','GEOLOCATION__LONGITUDE__S',
+    'PRODUCT_SERIES__C','Product_Models__c','Display_In_Website__c',
+    'Corner_Mark__c','Provided_Services__c','Order_By__c','External_Id_Partner__c',
+    'Business_Type','Federal_ID','DBA_Name',
+    'Street_Address','Street_City','Street_State','Street_Zip',
+    'Owner_Name','Shop_Rate','Registration_Type','Distributor_Rep',
+    'Date_Signed','Submitted_At'
+  ];
+  const rows = list.map(s => [
+    'Distributor Dealer (Store)', '', '', 'Distributor Dealer (Store)', '',
+    s.business_name || s.dba_name, '', 'TRUE', `${s.mailing_address||''}, ${s.city||''}, ${s.state||''} ${s.zip||''}`,
+    'United States', s.state, s.city, s.zip, s.mailing_address,
+    'US', s.phone, s.email, s.website,
+    '', '',
+    '', '', 'TRUE',
+    '', '', '', '',
+    s.business_type, s.federal_id, s.dba_name,
+    s.street_address, s.street_city, s.street_state, s.street_zip,
+    s.owner_name, s.shop_rate, s.registration_type, s.distributor_rep,
+    s.date_signed, s._submitted
+  ].map(v => `"${(v||'').replace(/"/g,'""')}"`));
+  const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = `cadco_dealers_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+
+function setType(btn, value) {
+  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('regType').value = value;
+}
+function setBiz(btn, value) {
+  document.querySelectorAll('.biz-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('bizType').value = value;
+}
+function showFiles(e, listId) {
+  const list = document.getElementById(listId);
+  Array.from(e.target.files).forEach(f => addFileItem(list, f));
+}
+function addFileItem(list, file) {
+  const item = document.createElement('div');
+  item.className = 'file-item';
+  item.innerHTML = `<span>📄</span><span>${file.name}</span><span style="color:var(--muted);font-size:12px;margin-left:4px;">(${(file.size/1024).toFixed(0)} KB)</span><button type="button" class="remove" onclick="this.parentElement.remove()">×</button>`;
+  list.appendChild(item);
+}
+function handleDrag(e, zone) { e.preventDefault(); zone.classList.add('dragover'); }
+function handleDragLeave(zone) { zone.classList.remove('dragover'); }
+function handleDrop(e, listId, zoneId) {
+  e.preventDefault();
+  document.getElementById(zoneId).classList.remove('dragover');
+  Array.from(e.dataTransfer.files).forEach(f => addFileItem(document.getElementById(listId), f));
+}
+
+const GS_URL = 'https://script.google.com/macros/s/AKfycbzqFVVpJjBdqzFScSUFHI48imhCXbk7n0-vsCinV99mujGhbOGxl40IZ63CZfuQUNzG8w/exec';
+
+function buildSheetRow(data) {
+  return {
+    'Description':                      'Distributor Dealer (Store)',
+    'Id':                               '',
+    'RecordTypeId':                     '',
+    'Record Type Name':                 'Distributor Dealer (Store)',
+    'ParentId':                         '',
+    'NAME':                             data.business_name || data.dba_name || '',
+    'Retailer_Brand__c':                '',
+    'In_Cooperation__c':                'TRUE',
+    'ADDRESS__C':                       `${data.mailing_address || ''}, ${data.city || ''}, ${data.state || ''} ${data.zip || ''}`,
+    'ShippingCountryCode':              'United States',
+    'ShippingState':                    data.state || '',
+    'ShippingCity':                     data.city || '',
+    'ShippingPostalCode':               data.zip || '',
+    'ShippingStreet':                   data.mailing_address || '',
+    'COUNTRY__C':                       'US',
+    'PHONE':                            data.phone || '',
+    'EMAIL__C':                         data.email || '',
+    'WEBSITE':                          data.website || '',
+    'GEOLOCATION__LATITUDE__S':         '',
+    'GEOLOCATION__LONGITUDE__S':        '',
+    'PRODUCT_SERIES__C':                '',
+    'Product_Models__c':                '',
+    'Display_In_Website__c':            'TRUE',
+    'Corner_Mark__c':                   '',
+    'Provided_Services__c':             '',
+    'Order_By__c':                      '',
+    'External_Id_Partner__c':           '',
+    // Extra Cadco-specific fields
+    'Business_Type':                    data.business_type || '',
+    'Federal_ID':                       data.federal_id || '',
+    'DBA_Name':                         data.dba_name || '',
+    'Street_Address':                   data.street_address || '',
+    'Street_City':                      data.street_city || '',
+    'Street_State':                     data.street_state || '',
+    'Street_Zip':                       data.street_zip || '',
+    'Owner_Name':                       data.owner_name || '',
+    'Shop_Rate':                        data.shop_rate || '',
+    'Registration_Type':                data.registration_type || 'New',
+    'Distributor_Rep':                  data.distributor_rep || '',
+    'Date_Signed':                      data.date_signed || '',
+    'Submitted_At':                     data._submitted || ''
+  };
+}
+
+async function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.querySelector('.btn-submit');
+  btn.textContent = 'Submitting…';
+  btn.disabled = true;
+
+  const fd = new FormData(document.getElementById('cadcoForm'));
+  const data = {};
+  fd.forEach((v, k) => { if (k !== 'contract_files') data[k] = v; });
+  data.registration_type = document.getElementById('regType').value;
+  data.business_type = document.getElementById('bizType').value;
+  data._submitted = new Date().toLocaleString();
+
+  // 1. Save to local list
+  const list = getSubmissions();
+  list.unshift(data);
+  saveSubmissions(list);
+  renderTable();
+
+  // 2. Read uploaded file and base64 encode
+  const fileInput = document.querySelector('input[name="contract_files"]');
+  const file = fileInput && fileInput.files[0];
+  let fileData = null, fileName = null, fileType = null;
+  if (file) {
+    btn.textContent = 'Uploading file…';
+    fileData = await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.readAsDataURL(file);
+    });
+    fileName = file.name;
+    fileType = file.type;
+  }
+
+  // 3. Send to Google Sheets + Drive
+  const sheetRow = buildSheetRow(data);
+  if (fileData) {
+    sheetRow.fileData = fileData;
+    sheetRow.fileName = fileName;
+    sheetRow.fileType = fileType;
+  }
+  btn.textContent = 'Saving to sheet…';
+  let sheetOk = false;
+  let fileLink = '';
+  try {
+    const res = await fetch(GS_URL, {
+      method: 'POST',
+      body: JSON.stringify(sheetRow)
+    });
+    const json = await res.json();
+    sheetOk = json.status === 'success';
+    fileLink = json.fileLink || '';
+  } catch(err) {
+    console.warn('Google Sheets submission failed:', err);
+  }
+
+  // 4. Compose mailto
+  const to = 'sales@cadcodist.com';
+  const subject = `Navimow Dealer Registration – ${data.business_name || data.dba_name || 'New Dealer'}`;
+  const body = `NAVIMOW DISTRIBUTOR DEALER REGISTRATION — CADCO DISTRIBUTION
+Submitted: ${data._submitted}
+Registration Type: ${data.registration_type || 'New'}
+${sheetOk ? '✓ Saved to Google Sheet' : '⚠ Google Sheet save failed'}
+${fileLink ? `✓ Contract uploaded: ${fileLink}` : file ? '⚠ File upload failed' : '⚠ No contract file attached'}
+
+━━━ BUSINESS INFORMATION ━━━
+Business Type:          ${data.business_type || ''}
+Federal ID / SSN:       ${data.federal_id || ''}
+Business Name:          ${data.business_name || ''}
+DBA (Name on Building): ${data.dba_name || ''}
+
+━━━ MAILING ADDRESS ━━━
+Address:                ${data.mailing_address || ''}
+City:                   ${data.city || ''}
+State:                  ${data.state || ''}
+Zip:                    ${data.zip || ''}
+
+━━━ STREET ADDRESS (if different) ━━━
+Address:                ${data.street_address || ''}
+City:                   ${data.street_city || ''}
+State:                  ${data.street_state || ''}
+Zip:                    ${data.street_zip || ''}
+
+━━━ CONTACT INFORMATION ━━━
+Phone:                  ${data.phone || ''}
+Email:                  ${data.email || ''}
+Website:                ${data.website || ''}
+
+━━━ DEALER AGREEMENT ━━━
+Owner of Dealership:    ${data.owner_name || ''}
+Shop Labor Rate:        $${data.shop_rate || ''}/hr
+Date:                   ${data.date_signed || ''}
+Distributor / Rep:      ${data.distributor_rep || ''}`;
+
+  window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  document.getElementById('cadcoForm').reset();
+  document.querySelectorAll('.biz-btn,.type-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.type-btn').classList.add('active');
+  document.getElementById('cadcoFiles').innerHTML = '';
+
+  btn.textContent = sheetOk ? '✓ Saved to Sheet & Email Opened!' : '⚠ Email Opened (check sheet)';
+  btn.style.background = sheetOk ? '#1c2b4a' : '#a93226';
+  btn.style.color = 'white';
+  setTimeout(() => { btn.textContent = 'Submit Registration'; btn.style.background=''; btn.style.color=''; btn.disabled=false; }, 4000);
+}
+
+renderTable();
+</script>
+</body>
+</html>
